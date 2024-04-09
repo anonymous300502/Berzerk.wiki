@@ -1,0 +1,35 @@
+## Welcome to the Berzerk wiki!
+
+***
+ **Berzerk** is a post exploitation persistence maintaining backdoor along with **C2 (COMMAND & CONTROL )** server developed using python's Flask framework. Developed to be used only in post exploitation scenarios. The Power-shell payload `berzerk.ps1` provided is currently undetectable by the latest updated version of windows defender on windows 11 as of 8th April 2024 22:00 IST if used with proper obfuscation techniques. 
+
+***
+## Instructions to run the non-interactive shell 
+* __Pre-requisites:__
+	-  Latest version of python and flask. (KALI LINUX is required to use the interactive shell feature)
+
+* __Setup on the victim PC__
+	- Transfer the `berzerk.ps1` into the victim PC and preferably store it in the startup folder for future easy access, Change the IP and PORT as per your values
+
+* __Setup on attacker PC__
+  - Open your server in a terminal, go in the folder where the repository is cloned.
+  - Configure the server IP and Port for the flask server in both `berzerk.py` and `detect_users.py` if required.
+* __Run the attack__
+     - Go to your terminal, and run:
+     <br>```python detect_users.py```<br>
+     
+     You will see the available users with backdoor established. Make a note of the Hostname that you want to connect to.<br>
+     - To pop into the shell of the desired user, run the following command:
+        ```python berzerk.py <HOSTNAME>```
+
+***
+## Instructions to run the Interactive shell 
+
+As the tool has been developed for post-exploitation red team purposes we assume you already have the admin access before you setup the initial payload and you have spawned a non-interactive shell with admin rights.
+
+For spawning an interactive shell we'll use the payload `berzerker.ps1` which is a combination of Power-shell and C# 
+
+* While in the initial session execute the following command to turn off windows defender `Set-MpPreference -DisableRealtimeMonitoring $true`. This will turn the windows defender off while we setup our next payload.
+
+
+	
